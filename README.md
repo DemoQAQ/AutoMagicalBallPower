@@ -1,29 +1,24 @@
-# AutoMagicalBallPower（国服魔球盘日随循环编排器）
+# AutoMagicalBallPower — 国服日随魔球盘辅助
 
-> **v0.3 开发者预览**：已有独立状态机和 Dalamud 诊断壳；尚未完成国服任务搜索器、匹配确认、AutoDutyCN、复活提示和通关事件的实际对接，**不能自动刷本**。未进行国服客户端编译或实机验证。
+**v0.4 引导模式源码（未经编译/国服实机验证）**
 
-## 预期工作流程
+> 本版本不是自动刷本成品。队列选择、报名、确认匹配、死亡复活均需手动进行。
 
-按指定次数：选择日随并排队 → 确认匹配 → 入本启动 AutoDuty → 如果收到队友复活请求则接受 → **确认通关** → 下一轮。重复相同日随用于魔球盘基础能量积累；请以游戏内任务说明核验奖励机制。
+## 已编写的可运行逻辑
+- `/ambp` 插件界面，目标通关次数、停止按钮与状态显示。
+- `IDutyState.DutyCompleted` 成功通关事件驱动计数；中途退出不算成功。
+- 受控、可选的 AutoDuty 联动：开战后检查 `/ad` 命令是否注册，发送一次 `/ad start`。
+- 匹配确认界面存在性只读检测；没有自动点击。
+- 核心状态机单元模拟测试（含重复事件、中途退本及计数终止）。
 
-## 已提交
-- `src/AutoMagicalBallPower.Core`：独立可测试状态机、超时、主动停止，失败不计数。
-- `src/AutoMagicalBallPower.Dalamud`：`/ambp`、诊断窗口、只读登录及副本条件。
-- `tests/AutoMagicalBallPower.Smoke`：模拟双循环与中断不计数。
-- `docs`：国服适配及风险说明。
+## 当前阻塞
+用户报告的 **6.8.1.0** 很可能是国服启动器版本而不是游戏版本；仍需确定 Dalamud API level 和 AutoDutyCN build。源码尚未在真实 SDK 上构建，**自动排队、点击参加与复活未接入**。
 
-## 本地测试
-```bash
-dotnet run --project tests/AutoMagicalBallPower.Smoke
-```
-
-使用当前国服卫月的程序集进行编译（需要 .NET 8 SDK，具体目标框架以国服插件环境为准）：
 ```powershell
-dotnet build src/AutoMagicalBallPower.Dalamud/AutoMagicalBallPower.Dalamud.csproj -c Debug -p:DalamudLibPath="D:\\PATH\\TO\\DALAMUD\\"
+dotnet run --project tests/AutoMagicalBallPower.Smoke
+dotnet build src/AutoMagicalBallPower.Dalamud/AutoMagicalBallPower.Dalamud.csproj -c Debug -p:DalamudLibPath="D:\\YOUR\\DALAMUD\\"
 ```
-`DalamudLibPath` 必须指向包含 `Dalamud.dll` 与 `Dalamud.Bindings.ImGui.dll` 的目录并以反斜杠结尾。
 
-## 尚未完成
-`RuntimeBridge` 中的游戏写操作故意返回 `false`，避免不经核验地点击游戏 UI。参阅 [docs/INTEGRATION.md](docs/INTEGRATION.md)；目前无需在真人随机匹配环境中尝试挂机测试。
+查看 [CN-DALAMUD.md](docs/CN-DALAMUD.md) 和 [INTEGRATION.md](docs/INTEGRATION.md)。
 
-第三方自动化可能违反游戏运营规则，并可能干扰其他队员。
+插件非官方，自动化操作存在违反 FF14 游戏规则与干扰其他玩家的风险。

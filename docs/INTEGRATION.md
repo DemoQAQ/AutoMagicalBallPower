@@ -1,14 +1,14 @@
-# 国服接口接入清单
+# 适配清单（截至 v0.4）
 
-所有操作由 `IGameBridge` 适配；**此处均不是已核验国服 API**。
-
-| 接口 | 目标 | 先决核验 |
+| 功能 | 现状 | 证据 |
 |---|---|---|
-| QueueRoulette | 选择并提交指定随机任务 | 国服任务搜索器实际状态和选择 |
-| QueueStatus | 排队和匹配状态 | 避免误点和重复报名 |
-| AcceptCommence | 匹配就绪时参加 | 精确验证目标弹窗和角色职业 |
-| StartAutoDuty | 开始路线 | AutoDutyCN 版本、IPC/命令与路线支持 |
-| IsRaisePromptVisible / AcceptRaise | 接受队友复活 | 必须排除返回起点等普通 YesNo |
-| LastDutyResult | 确认完成 | 不能把退出副本视为通关 |
+| 登录 / 副本状态 | 已编码，只读 | IClientState / ICondition |
+| 真实成功通关次数 | 已编码，待国服验证 | IDutyState.DutyCompleted |
+| 开战后调用 AutoDuty | 已编码命令派发，未验证运行状态 | ICommandManager.ProcessCommand 与 AutoDuty /ad start |
+| 自动选择日随、提交排队 | 未完成 | 缺国服验证的安全回调 |
+| 匹配就绪后自动参加 | 只读匹配弹窗探测，未自动点击 | ContentsFinderConfirm |
+| 收到队友复活后自动点击 | 未完成 | 必须区别复活与返回起点 |
+| 自动退出副本 / 下一轮排队 | 未完成 | 依赖通关结果及队列实现 |
+| 国服编译/实机 | 未完成 | 当前环境缺 SDK 和运行客户端 |
 
-先在本地验证只读数据，然后针对每个写操作添加独立确认、日志和超时。真人匹配前须考虑游戏运营规则和对其他玩家的影响。
+6.8.1.0 不足以证明 Dalamud 的 API 版本。需记录 `/xldev` 中 API 级别及 AutoDutyCN 版本后再进行精确适配。
