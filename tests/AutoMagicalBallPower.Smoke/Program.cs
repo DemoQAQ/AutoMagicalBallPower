@@ -27,6 +27,8 @@ c2.Tick(); interrupted.QueueStatus = QueueStatus.DutyEntered; interrupted.IsInDu
 interrupted.IsInDuty = false; c2.Tick(); Assert(c2.Phase == Phase.Failed && c2.CompletedRuns == 0, "exit is not success");
 Console.WriteLine("PASS: premature duty exit never counts as clear");
 
+AutoMagicalBallPower.Smoke.GuidedSmoke.Run();
+
 static void Assert(bool ok, string label) { if (!ok) throw new Exception("FAILED: " + label); }
 sealed class FakeGame : IGameBridge {
     public DateTimeOffset UtcNow => DateTimeOffset.UtcNow;
