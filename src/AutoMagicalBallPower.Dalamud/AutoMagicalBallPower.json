@@ -1,0 +1,9 @@
+{
+  "Author": "DemoQAQ",
+  "Name": "AutoMagicalBallPower",
+  "Punchline": "国服魔球盘日随诊断原型",
+  "Description": "已接入Dalamud诊断前端；自动排队、匹配确认、复活与AutoDuty接口仍未实现。",
+  "InternalName": "AutoMagicalBallPower",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/DemoQAQ/AutoMagicalBallPower"
+}
